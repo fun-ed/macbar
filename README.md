@@ -34,7 +34,7 @@ macOS menu-bar volume controller: adjust the default output and input in real ti
 
 ### Installation
 
-[v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1) / build 9 was published on 2026-10-23; release asset: [`macbar-0.3.1-arm64.dmg`](https://github.com/fun-ed/macbar/releases/download/v0.3.1/macbar-0.3.1-arm64.dmg).
+v0.3.2 / build 10 is in preparation. The latest published version is [v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1) / build 9, released on 2026-10-23. Download [`macbar-0.3.1-arm64.dmg`](https://github.com/fun-ed/macbar/releases/download/v0.3.1/macbar-0.3.1-arm64.dmg).
 
 Asset size: 688,443 bytes. Verified matching SHA-256 for the local DMG and the newly downloaded GitHub release asset:
 
@@ -63,8 +63,8 @@ Requirements: macOS 13+, Apple Silicon, and the Xcode toolchain (Swift 6 compile
 ```bash
 swift build -c release      # pure build; output: .build/release/macbar
 ./Scripts/make-app.sh       # assemble build/macbar.app (icon + Info.plist + ad-hoc signature)
-./Scripts/make-dmg.sh       # create dist/macbar-0.3.1-arm64.dmg
-open dist/macbar-0.3.1-arm64.dmg
+./Scripts/make-dmg.sh       # create dist/macbar-0.3.2-arm64.dmg
+open dist/macbar-0.3.2-arm64.dmg
 ```
 
 ### Debug
@@ -145,7 +145,7 @@ macOS 選單列音量控制器：可即時調整預設輸出與輸入，也可�
 
 ### 安裝
 
-[v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1) / build 9 已於 2026-10-23 發佈；release asset：[`macbar-0.3.1-arm64.dmg`](https://github.com/fun-ed/macbar/releases/download/v0.3.1/macbar-0.3.1-arm64.dmg)。
+v0.3.2 / build 10 準備中。目前最新已發佈版本為 [v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1) / build 9，於 2026-10-23 發佈。下載 [`macbar-0.3.1-arm64.dmg`](https://github.com/fun-ed/macbar/releases/download/v0.3.1/macbar-0.3.1-arm64.dmg)。
 
 Asset 大小：688,443 bytes。本機 DMG 與重新下載的 GitHub release asset 已驗證具有相同 SHA-256：
 
@@ -174,8 +174,8 @@ Asset 大小：688,443 bytes。本機 DMG 與重新下載的 GitHub release asse
 ```bash
 swift build -c release      # 純建置；產物：.build/release/macbar
 ./Scripts/make-app.sh       # 組成 build/macbar.app（icon + Info.plist + ad-hoc 簽章）
-./Scripts/make-dmg.sh       # 產生 dist/macbar-0.3.1-arm64.dmg
-open dist/macbar-0.3.1-arm64.dmg
+./Scripts/make-dmg.sh       # 產生 dist/macbar-0.3.2-arm64.dmg
+open dist/macbar-0.3.2-arm64.dmg
 ```
 
 ### 除錯

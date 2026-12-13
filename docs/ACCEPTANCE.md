@@ -54,6 +54,23 @@ Manual smoke:
 - 任何 FAIL：不 merge。先建 issue（`.github/ISSUE_TEMPLATE/bug_report.md`），修復後整套重跑
 - 環境受限跑不了的項目（如只有一個輸出裝置）：明列「未驗」+ 原因，由人類決定是否放行
 
+## v0.3.2 驗證紀錄（準備中）
+
+目標版本為 0.3.2 / build 10，產物為 `dist/macbar-0.3.2-arm64.dmg`。
+
+| 證據 | 目前狀態 |
+|---|---|
+| 機器驗證 | XCTest 29/29、release build、arm64、App 0.3.2 / build 10、strict 簽章及 CoreAudio smoke 7/7 通過。已還原輸出音量與 mute。 |
+| DMG 封裝 | `hdiutil` 產製、唯讀掛載、App 版本與簽章、Applications 捷徑及掛載 App 與本機 build 檔案內容比對通過。缺少 App 或 `hdiutil` 失敗時，同版本與舊版本 DMG 均保留。 |
+| 人工驗收 | 未跑拖曳安裝、啟動、選單列與退出、VU、逐 App 音量、TCC、舊版 macOS、Boom3D 及硬體矩陣。使用者於 2026-12-13 選擇保留上述未驗紀錄並放行 v0.3.2 正式發佈。 |
+| GitHub asset | 發佈後待重新下載，比對本機 DMG 的 SHA-256 並驗證掛載內容。 |
+
+本機 DMG 為 688,424 bytes，SHA-256 如下。
+
+```text
+3b3d224fca6034388596a8a0d021112bc2d28becceb4363a7db3f8578a389447  macbar-0.3.2-arm64.dmg
+```
+
 ## v0.3.1 驗證紀錄（2026-10-23，已發佈）
 
 版本為 0.3.1 / build 9，產物為 `dist/macbar-0.3.1-arm64.dmg`。以下為 parent 於 2026-10-23 提供的最終 500 ms VU 版本驗證結果；本次文件更新未重跑驗證。機器項目 PASS，人工未驗項由使用者明確豁免，不視為人工 PASS。
