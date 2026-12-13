@@ -2,8 +2,8 @@
 
 > 本檔是本專案的單一事實來源（SOT）。任何行為、範圍、打包方式的變更，先改這裡再改程式。
 
-- 版本：v0.3.1，build 9
-- 發佈狀態：PUBLISHED（2026-10-23T05:31:08Z），[v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1) 已正式發佈，非 draft／prerelease；本版測試、release build、簽章、smoke、獨立複審、本機 DMG 與 GitHub asset 重新下載驗證通過。使用者明確選擇「保留未驗項，正式發佈」，豁免未完成人工驗收，不代表人工 PASS。前版為 [v0.3.0](https://github.com/fun-ed/macbar/releases/tag/v0.3.0)。
+- 版本：v0.3.2，build 10
+- 發佈狀態：機器驗證通過，使用者已同意保留人工未驗項並正式發佈。目前已發佈版本為 [v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1)。
 - 定案日期：2026-09-01
 - 決策過程：grilling 訪談 14 題（Q1–Q14），全數由使用者拍板
 
@@ -25,7 +25,7 @@
 | 持久化 | UserDefaults：系統軟體 mute 旗標、mute 前音量；逐 App 音量與 mute 只保留在當次執行記憶體 |
 | 簽章 | ad-hoc（無開發者帳號；首次開啟需右鍵「打開」） |
 | DMG | 使用 macOS 內建 `hdiutil` 產製 UDZO 壓縮映像，卷宗名稱為 `macbar`，內含 `macbar.app` 與指向 `/Applications` 的捷徑 |
-| 產物 | `dist/macbar-0.3.1-arm64.dmg`。v0.3.1 已發佈的映像為 688,443 bytes，本機產物與 GitHub 重新下載的檔案均通過 checksum、唯讀掛載及 App 內容驗證。SHA-256 見 `docs/ACCEPTANCE.md` |
+| 產物 | `dist/macbar-0.3.2-arm64.dmg`，大小、SHA-256 與驗證結果見 `docs/ACCEPTANCE.md` |
 | App icon | 腳本產生：macOS 輪廓圓角方塊漸層底 + 白色喇叭符號，不精雕 |
 | 介面語言 | 英文 |
 | README / Release notes | English 先列，接著提供完整且逐項對應的台灣繁體中文；README 與 GitHub Release notes 一律維持此順序 |
@@ -42,6 +42,13 @@
 - 歷史驗證紀錄（15 Hz 階段，parent 實測；不是 500 ms 版本的驗證）：`swift test` 全部 25 項通過（新增 4 項 LevelMeter + 既有 21 項）；`Scripts/make-app.sh` release app 建置、arm64、strict codesign 與 diff check 通過。同一 no-capture/no-route harness 的 animation-only A/B CPU 為 visible-no-capture 20 秒舊版 5.101%、新版 0.282%，hidden-no-route 60 秒舊版 4.423%、新版 0.277%；包含未變動的 AppAudioController timer/discovery，未擷取音訊、未調整音量，也未量測 active routes，不得推論實際 active-route CPU。該階段未重新驗證 live VU、active route、人工 TCC、舊版 OS 與 release DMG；最終 500 ms 版本的證據另列於下方，不由此歷史紀錄推定。
 
 ## 版本歷史
+
+### v0.3.2 DMG 封裝修正（準備中）
+
+- 已複審的 `7e3f92c` 改用 macOS 內建的 `hdiutil` 封裝 DMG，移除 `create-dmg`、Node.js、npm 與 mise 的封裝相依。
+- 封裝成功後才將完整映像移至 `dist/` 並取代同版本 DMG。缺少 App 或封裝失敗時，保留既有的同版本與舊版本 DMG。
+- DMG 仍可拖曳 App 到 Applications 安裝。版本為 0.3.2 / build 10，產物為 `dist/macbar-0.3.2-arm64.dmg`。App 音訊行為不變。
+
 ### v0.3.1 輕量化介面（2026-10-23，已發佈）
 
 - 移除 popover 圖示呼吸與 bar 流光，保留靜態 mute 區別、真實 VU 與原有控制。VU 只在 popover 開啟時運作；滑桿與 mute 操作仍即時生效。
@@ -107,7 +114,14 @@
 
 ## 驗收清單
 
-### v0.3.1 目前驗收（2026-10-23，機器 PASS；人工未驗，使用者明確豁免）
+### v0.3.2 驗收
+
+- [x] XCTest 29/29、release build、arm64、0.3.2 / build 10、strict 簽章及 CoreAudio smoke 7/7 通過。已還原輸出音量與 mute。
+- [x] DMG 產製、唯讀掛載、App 版本、簽章和 Applications 捷徑通過。缺少 App 或封裝失敗時保留既有 DMG。
+- [ ] 人工安裝、音訊操作、TCC、舊版 macOS、Boom3D 與硬體矩陣未重跑。使用者已同意保留未驗項並正式發佈。
+- [ ] 發佈後重新下載 GitHub asset，比對本機 DMG 的 SHA-256 並驗證掛載內容。
+
+### v0.3.1 歷史驗收（2026-10-23，機器 PASS；人工未驗，使用者明確豁免）
 
 - [x] 最終 500 ms 版本 `swift test`：29/29 PASS（8 項 LevelMeter XCTest + 既有 21 項）
 - [x] `Scripts/make-app.sh` release build、arm64 與 `codesign --verify --strict` PASS

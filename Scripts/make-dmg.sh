@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 
 APP="build/macbar.app"
 OUT="dist"
-DMG="macbar-0.3.1-arm64.dmg"
+DMG="macbar-0.3.2-arm64.dmg"
 
 if [[ ! -d "$APP" ]]; then
     echo "App directory missing: $APP. Run ./Scripts/make-app.sh first." >&2
