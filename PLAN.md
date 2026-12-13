@@ -3,7 +3,7 @@
 > 本檔是本專案的單一事實來源（SOT）。任何行為、範圍、打包方式的變更，先改這裡再改程式。
 
 - 版本：v0.3.2，build 10
-- 發佈狀態：機器驗證通過，使用者已同意保留人工未驗項並正式發佈。目前已發佈版本為 [v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1)。
+- 發佈狀態：[v0.3.2](https://github.com/fun-ed/macbar/releases/tag/v0.3.2) 已於 2026-12-13T10:44:49Z 正式發佈，下載驗證通過。使用者於 2026-12-13 同意保留人工未驗項並發佈。
 - 定案日期：2026-09-01
 - 決策過程：grilling 訪談 14 題（Q1–Q14），全數由使用者拍板
 
@@ -43,7 +43,7 @@
 
 ## 版本歷史
 
-### v0.3.2 DMG 封裝修正（準備中）
+### v0.3.2 DMG 封裝修正（2026-12-13，已發佈）
 
 - 已複審的 `7e3f92c` 改用 macOS 內建的 `hdiutil` 封裝 DMG，移除 `create-dmg`、Node.js、npm 與 mise 的封裝相依。
 - 封裝成功後才將完整映像移至 `dist/` 並取代同版本 DMG。缺少 App 或封裝失敗時，保留既有的同版本與舊版本 DMG。
@@ -119,7 +119,7 @@
 - [x] XCTest 29/29、release build、arm64、0.3.2 / build 10、strict 簽章及 CoreAudio smoke 7/7 通過。已還原輸出音量與 mute。
 - [x] DMG 產製、唯讀掛載、App 版本、簽章和 Applications 捷徑通過。缺少 App 或封裝失敗時保留既有 DMG。
 - [ ] 人工安裝、音訊操作、TCC、舊版 macOS、Boom3D 與硬體矩陣未重跑。使用者已同意保留未驗項並正式發佈。
-- [ ] 發佈後重新下載 GitHub asset，比對本機 DMG 的 SHA-256 並驗證掛載內容。
+- [x] GitHub 下載檔與本機 DMG 逐位元組一致，唯讀掛載、App 內容與簽章及 Applications 捷徑通過。Tag 指向 `db3d0bd711a3f800dc0044501205ed9548b4b45e`。
 
 ### v0.3.1 歷史驗收（2026-10-23，機器 PASS；人工未驗，使用者明確豁免）
 

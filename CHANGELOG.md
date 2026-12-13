@@ -1,20 +1,20 @@
 # Changelog
 
-## v0.3.2 (in preparation / 準備中)
+## v0.3.2 (2026-12-13)
 
 ### English
 
 - DMG packaging uses the `hdiutil` tool included with macOS and drops the packaging dependencies on `create-dmg`, Node.js, npm, and mise.
-- The script moves the image into `dist/` only after packaging succeeds. It preserves existing DMGs if the app is missing or packaging fails, and keeps older versions when replacing a DMG for the same version.
+- The script moves the image into `dist/` only after packaging succeeds. Existing DMGs survive a missing App or a packaging failure. A successful run replaces only the DMG for the current version.
 - The DMG still supports drag-to-Applications installation. App audio behavior is unchanged.
-- The app version is 0.3.2 / build 10. The DMG filename is `macbar-0.3.2-arm64.dmg`. Release verification is pending.
+- [v0.3.2](https://github.com/fun-ed/macbar/releases/tag/v0.3.2) ships build 10. The downloaded GitHub asset matched the verified local DMG. Manual checks were not rerun.
 
 ### 台灣繁體中文
 
 - DMG 改用 macOS 內建的 `hdiutil` 封裝，移除 `create-dmg`、Node.js、npm 與 mise 的封裝相依。
 - 腳本只在封裝成功後將映像移至 `dist/`。缺少 App 或封裝失敗時，保留既有 DMG。成功取代同版本 DMG 時，也會保留舊版本。
 - DMG 仍可拖曳 App 到 Applications 安裝。App 音訊行為不變。
-- App 版本為 0.3.2 / build 10。DMG 檔名為 `macbar-0.3.2-arm64.dmg`。發佈驗證待完成。
+- [v0.3.2](https://github.com/fun-ed/macbar/releases/tag/v0.3.2) 發佈 build 10。從 GitHub 下載的映像與已驗證的本機 DMG 一致。未重跑人工驗收。
 
 ## v0.3.1 (2026-10-23)
 

@@ -34,12 +34,12 @@ macOS menu-bar volume controller: adjust the default output and input in real ti
 
 ### Installation
 
-v0.3.2 / build 10 is in preparation. The latest published version is [v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1) / build 9, released on 2026-10-23. Download [`macbar-0.3.1-arm64.dmg`](https://github.com/fun-ed/macbar/releases/download/v0.3.1/macbar-0.3.1-arm64.dmg).
+[v0.3.2](https://github.com/fun-ed/macbar/releases/tag/v0.3.2) / build 10 was released on 2026-12-13. Download [`macbar-0.3.2-arm64.dmg`](https://github.com/fun-ed/macbar/releases/download/v0.3.2/macbar-0.3.2-arm64.dmg).
 
-Asset size: 688,443 bytes. Verified matching SHA-256 for the local DMG and the newly downloaded GitHub release asset:
+The local DMG and the GitHub download both contain 688,424 bytes and have the same SHA-256.
 
 ```text
-7e6d2103d95cc7740a8f022a1735db84ccb87cb031c1cfd46c839066af9dd73a  macbar-0.3.1-arm64.dmg
+3b3d224fca6034388596a8a0d021112bc2d28becceb4363a7db3f8578a389447  macbar-0.3.2-arm64.dmg
 ```
 
 1. Download and mount the DMG, then drag **macbar.app** into **Applications**.
@@ -48,13 +48,13 @@ Asset size: 688,443 bytes. Verified matching SHA-256 for the local DMG and the n
 
 Running `open build/macbar.app` from a worktree starts only that worktree's test build; it does not replace `/Applications/macbar.app`. To update the installed app, copy or drag the release app into Applications and confirm replacement.
 
-To roll back, reinstall the asset from [v0.3.0](https://github.com/fun-ed/macbar/releases/tag/v0.3.0). The existing v0.3.0 tag remains unchanged.
+To roll back, reinstall the DMG from [v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1).
 
 ### Known limitations
 
 - A per-app route supports only one physical subdevice, one Float32 output stream with 1–32 channels, one stereo Float32 tap, and a matching sample rate. Other topologies are rejected, and the original output should remain available.
 - Per-app behavior on macOS 13 / 14.3 and the complete manual matrix for revoking system audio access after it has been granted have not been verified. Full Boom3D compatibility is unverified and not guaranteed; current observations are insufficient to determine its cause or compatibility level.
-- The macOS 13 / 14.3 fallback, full TCC, Boom3D, and hardware matrix have not been rerun for v0.3.1.
+- The macOS 13 / 14.3 fallback, full TCC, Boom3D, and hardware matrix have not been rerun for v0.3.2.
 
 ### Build (local)
 
@@ -145,12 +145,12 @@ macOS 選單列音量控制器：可即時調整預設輸出與輸入，也可�
 
 ### 安裝
 
-v0.3.2 / build 10 準備中。目前最新已發佈版本為 [v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1) / build 9，於 2026-10-23 發佈。下載 [`macbar-0.3.1-arm64.dmg`](https://github.com/fun-ed/macbar/releases/download/v0.3.1/macbar-0.3.1-arm64.dmg)。
+[v0.3.2](https://github.com/fun-ed/macbar/releases/tag/v0.3.2) / build 10 已於 2026-12-13 發佈。下載 [`macbar-0.3.2-arm64.dmg`](https://github.com/fun-ed/macbar/releases/download/v0.3.2/macbar-0.3.2-arm64.dmg)。
 
-Asset 大小：688,443 bytes。本機 DMG 與重新下載的 GitHub release asset 已驗證具有相同 SHA-256：
+本機 DMG 與 GitHub 下載檔均為 688,424 bytes，SHA-256 相同。
 
 ```text
-7e6d2103d95cc7740a8f022a1735db84ccb87cb031c1cfd46c839066af9dd73a  macbar-0.3.1-arm64.dmg
+3b3d224fca6034388596a8a0d021112bc2d28becceb4363a7db3f8578a389447  macbar-0.3.2-arm64.dmg
 ```
 
 1. 下載並掛載 DMG，將 **macbar.app** 拖入 **Applications**。
@@ -159,13 +159,13 @@ Asset 大小：688,443 bytes。本機 DMG 與重新下載的 GitHub release asse
 
 從 worktree 執行 `open build/macbar.app` 只會啟動該 worktree 的測試版，不會取代 `/Applications/macbar.app`。要更新已安裝的 App，需把 release app 複製或拖入 Applications 並確認替換。
 
-若需回退，請重新安裝 [v0.3.0](https://github.com/fun-ed/macbar/releases/tag/v0.3.0) 的 asset。既有 v0.3.0 tag 保持不變。
+若需回退，請重新安裝 [v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1) 的 DMG。
 
 ### 已知限制
 
 - 逐 App route 僅支援單一實體 subdevice、一條 1–32 聲道 Float32 輸出 stream、一個 stereo Float32 tap，且 sample rate 相同。其他拓樸會拒絕 route，原始輸出應保持可用。
 - macOS 13 / 14.3 的逐 App 行為，以及系統音訊存取已允許後再撤銷的完整人工測試矩陣尚未驗證。Boom3D 完整相容性未驗證且不保證支援；目前觀察不足以判定原因或相容程度。
-- v0.3.1 尚未重跑 macOS 13 / 14.3 fallback、完整 TCC、Boom3D 與硬體矩陣。
+- v0.3.2 尚未重跑 macOS 13 / 14.3 fallback、完整 TCC、Boom3D 與硬體矩陣。
 
 ### 本機建置
 

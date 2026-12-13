@@ -54,7 +54,7 @@ Manual smoke:
 - 任何 FAIL：不 merge。先建 issue（`.github/ISSUE_TEMPLATE/bug_report.md`），修復後整套重跑
 - 環境受限跑不了的項目（如只有一個輸出裝置）：明列「未驗」+ 原因，由人類決定是否放行
 
-## v0.3.2 驗證紀錄（準備中）
+## v0.3.2 驗證紀錄（2026-12-13，已發佈）
 
 目標版本為 0.3.2 / build 10，產物為 `dist/macbar-0.3.2-arm64.dmg`。
 
@@ -63,13 +63,16 @@ Manual smoke:
 | 機器驗證 | XCTest 29/29、release build、arm64、App 0.3.2 / build 10、strict 簽章及 CoreAudio smoke 7/7 通過。已還原輸出音量與 mute。 |
 | DMG 封裝 | `hdiutil` 產製、唯讀掛載、App 版本與簽章、Applications 捷徑及掛載 App 與本機 build 檔案內容比對通過。缺少 App 或 `hdiutil` 失敗時，同版本與舊版本 DMG 均保留。 |
 | 人工驗收 | 未跑拖曳安裝、啟動、選單列與退出、VU、逐 App 音量、TCC、舊版 macOS、Boom3D 及硬體矩陣。使用者於 2026-12-13 選擇保留上述未驗紀錄並放行 v0.3.2 正式發佈。 |
-| GitHub asset | 發佈後待重新下載，比對本機 DMG 的 SHA-256 並驗證掛載內容。 |
+| GitHub 發佈 | [v0.3.2](https://github.com/fun-ed/macbar/releases/tag/v0.3.2) 於 2026-12-13T10:44:49Z 正式發佈。Tag 指向 `db3d0bd711a3f800dc0044501205ed9548b4b45e`，雙語 Release notes 讀回一致。 |
+| GitHub asset | 重新下載的 DMG 與本機檔案逐位元組一致。唯讀掛載、arm64、strict 簽章、Applications 捷徑與 App 檔案內容比對通過。 |
 
-本機 DMG 為 688,424 bytes，SHA-256 如下。
+本機 DMG 與 GitHub 下載檔均為 688,424 bytes，SHA-256 相同。
 
 ```text
 3b3d224fca6034388596a8a0d021112bc2d28becceb4363a7db3f8578a389447  macbar-0.3.2-arm64.dmg
 ```
+
+如需回退，可重新安裝 [v0.3.1 的 DMG](https://github.com/fun-ed/macbar/releases/tag/v0.3.1)。
 
 ## v0.3.1 驗證紀錄（2026-10-23，已發佈）
 
@@ -128,3 +131,4 @@ v0.3.1 已依上述人工豁免正式發佈，GitHub tag、Release body 與重�
 | 2026-09-02 | 0.2.0 | 7/7 PASS + 簽章 + DMG | VU 授權流程與 bar 跟動待人工 | fun-ed |
 | 2026-10-12 | 0.3.0 | 21/21 unit tests + release arm64 + 簽章 + 7/7 smoke + DMG 掛載驗證通過 | 使用者確認內建喇叭 Firefox 音量／mute；完整人工矩陣與 Boom3D 未驗 | 使用者功能確認；機器驗證完成 |
 | 2026-10-23 | 0.3.1 / build 9 | PASS：29/29 tests + release arm64 + strict codesign + 7/7 smoke（輸出音量／mute 已還原）+ 本機與 GitHub 重新下載 DMG 的 checksum／唯讀掛載／版本／簽章／Applications 捷徑／完整 App manifest 一致；獨立程式碼快照複審 PASS。最終 500 ms 背景執行 60.029 秒、0.212036 CPU 秒、平均單核心 CPU 0.353%，持續存活且低於 1% 目標，僅限啟動起即隱藏、no-capture／no-route，非配對 A/B、live VU 或 active-route 量測 | 最終 500 ms 介面／VU／逐 App／生命週期未人工驗證；TCC、舊版 OS、Boom3D 與硬體矩陣未重跑。人工未驗，已明確豁免，不標 PASS | 使用者於 2026-10-23 明確選擇「保留未驗項，正式發佈」；[v0.3.1](https://github.com/fun-ed/macbar/releases/tag/v0.3.1) 於 2026-10-23T05:31:08Z 正式發佈，非 draft／prerelease，tag 固定指向 `38cbfb106dce4fa2fb4c8ac451354e53c8377b29`；GitHub 重新下載驗證 PASS，詳見上方證據 |
+| 2026-12-13 | 0.3.2 / build 10 | 29/29 XCTest、7/7 CoreAudio smoke、arm64 release build、strict 簽章、封裝失敗回歸及 GitHub 下載驗證通過 | 人工安裝、音訊操作、TCC、舊版 macOS、Boom3D 與硬體矩陣未驗 | 使用者同意保留上述未驗項並正式發佈 |
