@@ -4,3 +4,5 @@ dist/
 *.dmg
 .DS_Store
 .swiftpm
+/.memsearch/
+/.zvec-grep/
