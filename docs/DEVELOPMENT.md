@@ -29,8 +29,8 @@ Sources/AppAudioRT/
   include/AppAudioRT.h         Swift 與 C 間的 callback API
 Scripts/
   make-icon.swift              產生 AppIcon.iconset
-  make-app.sh                  swift build → .app → Info.plist（0.3.0 / build 8）→ ad-hoc codesign
-  make-dmg.sh                  create-dmg（失敗 fallback hdiutil UDZO）
+  make-app.sh                  swift build → .app → Info.plist → ad-hoc codesign
+  make-dmg.sh                  用 hdiutil 封裝 UDZO 映像
   smoke-coreaudio.swift        系統 CoreAudio 活體煙囪測試
 ```
 
@@ -66,7 +66,7 @@ Scripts/
 ```bash
 swift build -c release        # 純建置
 ./Scripts/make-app.sh         # 組 .app + icon + ad-hoc 簽章
-./Scripts/make-dmg.sh         # 產 dist/macbar-0.3.0-arm64.dmg
+./Scripts/make-dmg.sh         # 將 build/macbar.app 封裝為 dist/ 下的版本化 DMG
 ```
 
 工作樹的 `build/macbar.app` 是測試用 app，不會取代 `/Applications/macbar.app`。ad-hoc 簽章 app 首次開啟需在 Finder 使用右鍵「打開」。

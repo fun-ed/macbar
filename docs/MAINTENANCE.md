@@ -3,7 +3,7 @@
 ## 版本升級（唯一流程）
 
 1. 先更新 `PLAN.md`，記錄版本、已批准權限、控制範圍及未完成 release gate。
-2. 更新 `Scripts/make-app.sh` 的 `CFBundleShortVersionString` 與遞增的 `CFBundleVersion`；更新 `Scripts/make-dmg.sh` 的 final DMG 名稱及 create-dmg 輸出名稱。
+2. 更新 `Scripts/make-app.sh` 的 `CFBundleShortVersionString` 與遞增的 `CFBundleVersion`，並同步 `Scripts/make-dmg.sh` 的 DMG 檔名。
 3. 同步 `CHANGELOG.md`、`README.md` 安裝連結、`PLAN.md` 版本狀態與 `docs/ACCEPTANCE.md` release evidence。準備階段勿稱已發佈。
 4. 依 `docs/REVIEW-TEST.md` 執行與版本相關的機器及人工驗證，將未驗項與原因寫入 `docs/ACCEPTANCE.md`。
 5. 完成 build、簽章、DMG 驗證及人工 gate 後才建立 GitHub Release；Release 建立完成後才將文件標記已發佈。
@@ -18,7 +18,7 @@
 ## 已知邊界與取捨
 
 - 滾輪方向假設：`deltaY > 0` = 音量增加。若實際反向，改 `handleScroll` 的正負號一行。
-- `create-dmg` 需要簽章身分；無身分時自動後備 `hdiutil` 純壓縮 DMG（無美化背景，屬預期）。
+- `hdiutil` 封裝的 UDZO 映像提供 `macbar.app` 與 Applications 捷徑，可拖曳安裝。
 - SMAppService（Launch at Login）對 ad-hoc 簽章 app 可能註冊失敗；失敗時選單狀態不變，屬已知限制。
 - VU 表：output tap 需 macOS 14.4+（13/14.3 的 speaker bar 走設定值模式）；任一授權被拒時該 bar 退回設定值模式。VU metering 只在 popover 開啟期間運作。
 - 逐 App mixer 也需 macOS 14.4+，但生命週期獨立於 VU：popover 關閉後 route 繼續運作，直到設定回到 100% 未 mute、程序停止、輸出改變或 app 退出。

@@ -14,7 +14,8 @@ swift build -c release                 # 0 錯誤
 file build/macbar.app/Contents/MacOS/macbar   # 必須 arm64
 codesign --verify --strict build/macbar.app   # 簽章通過
 swift Scripts/smoke-coreaudio.swift    # CoreAudio 活體煙囪（set/get/mute/restore，7 項）
-hdiutil attach dist/*.dmg -mountpoint /tmp/macbar-mnt -readonly -nobrowse
+DMG_VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/macbar.app/Contents/Info.plist)
+hdiutil attach "dist/macbar-$DMG_VERSION-arm64.dmg" -mountpoint /tmp/macbar-mnt -readonly -nobrowse
 ls /tmp/macbar-mnt/                            # macbar.app + Applications
 codesign --verify --strict /tmp/macbar-mnt/macbar.app
 hdiutil detach /tmp/macbar-mnt -quiet

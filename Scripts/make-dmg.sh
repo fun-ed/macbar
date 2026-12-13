@@ -4,19 +4,22 @@ cd "$(dirname "$0")/.."
 
 APP="build/macbar.app"
 OUT="dist"
-FINAL="$OUT/macbar-0.3.1-arm64.dmg"
-mkdir -p "$OUT"
-rm -f "$OUT"/*.dmg
+DMG="macbar-0.3.1-arm64.dmg"
 
-if mise exec -- npx --yes create-dmg "$APP" "$OUT" --overwrite; then
-    mv "$OUT/macbar 0.3.1.dmg" "$FINAL"
-else
-    echo "create-dmg failed, falling back to hdiutil" >&2
-    rm -f "$OUT/macbar "*.dmg
-    STAGING="$(mktemp -d)"
-    cp -R "$APP" "$STAGING/"
-    ln -s /Applications "$STAGING/Applications"
-    hdiutil create -volname macbar -srcfolder "$STAGING" -ov -format UDZO -quiet "$FINAL"
-    rm -rf "$STAGING"
+if [[ ! -d "$APP" ]]; then
+    echo "App directory missing: $APP. Run ./Scripts/make-app.sh first." >&2
+    exit 1
 fi
-echo "DMG ready: $FINAL"
+
+mkdir -p "$OUT"
+STAGING="$(mktemp -d "$OUT/.macbar-dmg.XXXXXX")"
+trap 'rm -rf "$STAGING"' EXIT
+
+PAYLOAD="$STAGING/payload"
+IMAGE="$STAGING/$DMG"
+mkdir "$PAYLOAD"
+cp -R "$APP" "$PAYLOAD/"
+ln -s /Applications "$PAYLOAD/Applications"
+hdiutil create -volname macbar -srcfolder "$PAYLOAD" -format UDZO -quiet "$IMAGE"
+mv -f "$IMAGE" "$OUT/"
+echo "DMG ready: $OUT/$DMG"

@@ -12,7 +12,8 @@ swift build -c release
 ./Scripts/make-app.sh
 file build/macbar.app/Contents/MacOS/macbar
 codesign --verify --strict build/macbar.app
-hdiutil attach dist/*.dmg -mountpoint /tmp/macbar-mnt -readonly -nobrowse
+DMG_VERSION=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/macbar.app/Contents/Info.plist)
+hdiutil attach "dist/macbar-$DMG_VERSION-arm64.dmg" -mountpoint /tmp/macbar-mnt -readonly -nobrowse
 ls /tmp/macbar-mnt/
 codesign --verify --strict /tmp/macbar-mnt/macbar.app
 hdiutil detach /tmp/macbar-mnt -quiet

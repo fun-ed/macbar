@@ -58,7 +58,7 @@ To roll back, reinstall the asset from [v0.3.0](https://github.com/fun-ed/macbar
 
 ### Build (local)
 
-Requirements: macOS 13+, Apple Silicon, and the Xcode toolchain (Swift 6 compiler). DMG packaging invokes `npx` through `mise exec --` and requires mise with Node.js/npm available.
+Requirements: macOS 13+, Apple Silicon, and the Xcode toolchain (Swift 6 compiler). DMG packaging uses the `hdiutil` tool included with macOS.
 
 ```bash
 swift build -c release      # pure build; output: .build/release/macbar
@@ -169,7 +169,7 @@ Asset 大小：688,443 bytes。本機 DMG 與重新下載的 GitHub release asse
 
 ### 本機建置
 
-需求：macOS 13+、Apple Silicon、Xcode 工具鏈（Swift 6 compiler）。DMG 封裝透過 `mise exec --` 執行 `npx`，需要 mise 與可用的 Node.js/npm。
+需求：macOS 13+、Apple Silicon、Xcode 工具鏈（Swift 6 compiler）。DMG 封裝使用 macOS 內建的 `hdiutil`。
 
 ```bash
 swift build -c release      # 純建置；產物：.build/release/macbar

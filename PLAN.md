@@ -24,8 +24,8 @@
 | Mute 後備行為 | 裝置不支援硬體 mute 屬性時，改用「音量歸 0 + 軟體旗標」，解除 mute 時還原 mute 前音量（前值存 UserDefaults） |
 | 持久化 | UserDefaults：系統軟體 mute 旗標、mute 前音量；逐 App 音量與 mute 只保留在當次執行記憶體 |
 | 簽章 | ad-hoc（無開發者帳號；首次開啟需右鍵「打開」） |
-| DMG | create-dmg 產製（背景圖 + Applications 捷徑），失敗時後備 hdiutil 純壓縮 |
-| 產物 | `dist/macbar-0.3.1-arm64.dmg`（本機封裝與 GitHub 重新下載的 checksum、唯讀掛載及 App 內容驗證通過；688,443 bytes，SHA-256 見 `docs/ACCEPTANCE.md`） |
+| DMG | 使用 macOS 內建 `hdiutil` 產製 UDZO 壓縮映像，卷宗名稱為 `macbar`，內含 `macbar.app` 與指向 `/Applications` 的捷徑 |
+| 產物 | `dist/macbar-0.3.1-arm64.dmg`。v0.3.1 已發佈的映像為 688,443 bytes，本機產物與 GitHub 重新下載的檔案均通過 checksum、唯讀掛載及 App 內容驗證。SHA-256 見 `docs/ACCEPTANCE.md` |
 | App icon | 腳本產生：macOS 輪廓圓角方塊漸層底 + 白色喇叭符號，不精雕 |
 | 介面語言 | 英文 |
 | README / Release notes | English 先列，接著提供完整且逐項對應的台灣繁體中文；README 與 GitHub Release notes 一律維持此順序 |
@@ -101,6 +101,7 @@
 ## 實作備註
 
 - 純 SwiftPM，無 .xcodeproj；`swift build -c release` 產出執行檔後由腳本組 `.app`。
+- 封裝在 `dist/` 下建立暫存映像，成功後才以同檔案系統的 rename 取代同版本 DMG。失敗時保留既有映像。
 - CoreAudio：`kAudioDevicePropertyVolumeScalar`（主元素優先，否則寫入所有有此屬性的聲道）、`kAudioDevicePropertyMute`；監聽 `kAudioHardwarePropertyDefaultOutputDevice` / `kAudioHardwarePropertyDefaultInputDevice` 換裝置即時跟隨。
 - Swift 語言模式固定 5，避開 CoreAudio 回呼與 Swift 6 strict concurrency 的摩擦。
 
